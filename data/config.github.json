@@ -6,9 +6,7 @@
     "base_url": "${HORIZON_AI_BASE_URL}",
     "temperature": 0.3,
     "max_tokens": 4096,
-    "languages": [
-      "zh"
-    ],
+    "languages": ["zh"],
     "throttle_sec": 0,
     "analysis_concurrency": 3,
     "enrichment_concurrency": 2
@@ -29,7 +27,7 @@
         "topic_dedup": true
       },
       "creator-angles": {
-        "threshold": 7.5,
+        "threshold": 7.8,
         "topic_dedup": true
       },
       "ta-visual-hw": {
@@ -54,30 +52,22 @@
       "ai": {
         "name": "AI 与 Agent 工程",
         "limit": 2,
-        "categories": [
-          "ai-agent-eng"
-        ]
+        "categories": ["ai-agent-eng"]
       },
       "game": {
         "name": "游戏设计与认知科学",
         "limit": 2,
-        "categories": [
-          "game-design-cogsci"
-        ]
+        "categories": ["game-design-cogsci"]
       },
       "creator": {
         "name": "自媒体选题素材",
         "limit": 2,
-        "categories": [
-          "creator-angles"
-        ]
+        "categories": ["creator-angles"]
       },
       "ta_hw": {
         "name": "技术美术 / 视觉 / 硬件",
         "limit": 2,
-        "categories": [
-          "ta-visual-hw"
-        ]
+        "categories": ["ta-visual-hw"]
       }
     },
     "default_group": "other",
@@ -102,11 +92,7 @@
       "fetch_top_stories": 40,
       "min_score": 150,
       "category": "hn",
-      "profile": [
-        "ai-agent-eng",
-        "creator-angles",
-        "ta-visual-hw"
-      ]
+      "profile": ["ai-agent-eng", "ta-visual-hw"]
     },
     "rss": [
       {
@@ -114,10 +100,7 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": [
-          "ai-agent-eng",
-          "creator-angles"
-        ]
+        "profile": "ai-agent-eng"
       },
       {
         "name": "Lil'Log (Lilian Weng)",
@@ -132,10 +115,30 @@
         "url": "https://www.gamedeveloper.com/rss.xml",
         "enabled": true,
         "category": "gamedev",
-        "profile": [
-          "game-design-cogsci",
-          "creator-angles"
-        ],
+        "profile": ["game-design-cogsci", "creator-angles"],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "How To Market A Game",
+        "url": "https://howtomarketagame.com/feed/",
+        "enabled": true,
+        "category": "indie-design",
+        "profile": ["creator-angles", "game-design-cogsci"],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "The Learning Scientists Podcast",
+        "url": "https://www.learningscientists.org/learning-scientists-podcast/?format=rss",
+        "enabled": true,
+        "category": "cogsci",
+        "profile": ["game-design-cogsci", "creator-angles"]
+      },
+      {
+        "name": "80 Level",
+        "url": "https://80.lv/feed/",
+        "enabled": true,
+        "category": "ta-visual",
+        "profile": "ta-visual-hw",
         "content_extractor": "trafilatura"
       },
       {
@@ -147,21 +150,27 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "The Learning Scientists Podcast",
-        "url": "https://www.learningscientists.org/learning-scientists-podcast/?format=rss",
+        "name": "AMD GPUOpen",
+        "url": "https://gpuopen.com/feed.xml",
         "enabled": true,
-        "category": "cogsci",
-        "profile": "game-design-cogsci"
+        "category": "graphics-ta",
+        "profile": "ta-visual-hw",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Aras P. Blog",
+        "url": "https://aras-p.info/atom.xml",
+        "enabled": true,
+        "category": "graphics-ta",
+        "profile": "ta-visual-hw",
+        "content_extractor": "trafilatura"
       },
       {
         "name": "Hackaday",
         "url": "https://hackaday.com/feed",
-        "enabled": true,
+        "enabled": false,
         "category": "hardware",
-        "profile": [
-          "ta-visual-hw",
-          "creator-angles"
-        ],
+        "profile": "ta-visual-hw",
         "content_extractor": "trafilatura"
       }
     ],
@@ -177,10 +186,7 @@
           "fetch_limit": 20,
           "min_score": 80,
           "category": "ai-tools",
-          "profile": [
-            "ai-agent-eng",
-            "creator-angles"
-          ]
+          "profile": "ai-agent-eng"
         },
         {
           "subreddit": "gamedev",
@@ -190,7 +196,7 @@
           "fetch_limit": 20,
           "min_score": 60,
           "category": "gamedev",
-          "profile": "game-design-cogsci"
+          "profile": ["game-design-cogsci", "creator-angles"]
         },
         {
           "subreddit": "godot",
