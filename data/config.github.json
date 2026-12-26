@@ -19,19 +19,19 @@
     "default_profile": "ai-agent-eng",
     "profile_settings": {
       "ai-agent-eng": {
-        "threshold": 8.0,
+        "threshold": 7.5,
         "topic_dedup": true
       },
       "game-design-cogsci": {
-        "threshold": 7.5,
+        "threshold": 7.0,
         "topic_dedup": true
       },
       "creator-angles": {
-        "threshold": 7.8,
+        "threshold": 7.2,
         "topic_dedup": true
       },
       "ta-visual-hw": {
-        "threshold": 7.5,
+        "threshold": 7.0,
         "topic_dedup": true
       }
     }
@@ -90,10 +90,36 @@
     "hackernews": {
       "enabled": true,
       "fetch_top_stories": 40,
-      "min_score": 150,
+      "min_score": 120,
       "category": "hn",
       "profile": ["ai-agent-eng", "ta-visual-hw"]
     },
+    "github": [
+      {
+        "type": "repo_releases",
+        "owner": "godotengine",
+        "repo": "godot",
+        "enabled": true,
+        "category": "godot-ta",
+        "profile": "ta-visual-hw"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "ai-agent-eng"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "modelcontextprotocol",
+        "repo": "servers",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "ai-agent-eng"
+      }
+    ],
     "rss": [
       {
         "name": "Simon Willison's Weblog",
@@ -175,7 +201,7 @@
       }
     ],
     "reddit": {
-      "enabled": false,
+      "enabled": true,
       "fetch_comments": 5,
       "subreddits": [
         {
@@ -184,7 +210,7 @@
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 20,
-          "min_score": 80,
+          "min_score": 60,
           "category": "ai-tools",
           "profile": "ai-agent-eng"
         },
@@ -194,9 +220,29 @@
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 20,
-          "min_score": 60,
+          "min_score": 40,
           "category": "gamedev",
           "profile": ["game-design-cogsci", "creator-angles"]
+        },
+        {
+          "subreddit": "gamedesign",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 25,
+          "category": "gamedev",
+          "profile": ["game-design-cogsci", "creator-angles"]
+        },
+        {
+          "subreddit": "IndieDev",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 20,
+          "min_score": 40,
+          "category": "indie-design",
+          "profile": ["creator-angles", "game-design-cogsci"]
         },
         {
           "subreddit": "godot",
@@ -204,7 +250,7 @@
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 20,
-          "min_score": 60,
+          "min_score": 40,
           "category": "godot-ta",
           "profile": "ta-visual-hw"
         },
@@ -214,11 +260,56 @@
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 15,
-          "min_score": 40,
+          "min_score": 20,
+          "category": "ta",
+          "profile": "ta-visual-hw"
+        },
+        {
+          "subreddit": "TechnicalArtist",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 15,
           "category": "ta",
           "profile": "ta-visual-hw"
         }
       ]
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "\"game design\" OR \"gamification\" OR \"technical art\" OR \"AI agent\"",
+      "language": "en",
+      "country": "US",
+      "ceid": null,
+      "max_results": 30,
+      "category": "news",
+      "profile": ["ai-agent-eng", "game-design-cogsci", "creator-angles", "ta-visual-hw"]
+    },
+    "twitter": {
+      "enabled": true,
+      "mode": "apify",
+      "users": [
+        "karpathy",
+        "simonw",
+        "FreyaHolmer",
+        "iquilezles",
+        "godotengine",
+        "gamemakerstk"
+      ],
+      "keywords": [
+        "(\"game design\" OR \"gamification\" OR \"indie dev\") min_faves:50",
+        "(\"shader\" OR \"godot\" OR \"technical art\") min_faves:30"
+      ],
+      "fetch_limit": 10,
+      "category": "x",
+      "profile": ["ai-agent-eng", "game-design-cogsci", "creator-angles", "ta-visual-hw"],
+      "fetch_reply_text": true,
+      "max_replies_per_tweet": 3,
+      "max_tweets_to_expand": 2,
+      "reply_min_likes": 5,
+      "apify_token_env": "APIFY_TOKEN",
+      "actor_id": "altimis~scweet"
     }
   }
 }

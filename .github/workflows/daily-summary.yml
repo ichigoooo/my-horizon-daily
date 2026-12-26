@@ -37,6 +37,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           HORIZON_AI_BASE_URL: ${{ secrets.HORIZON_AI_BASE_URL }}
           HORIZON_AI_MODEL: ${{ secrets.HORIZON_AI_MODEL }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
