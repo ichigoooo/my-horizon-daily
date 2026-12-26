@@ -1,8 +1,8 @@
 theme: jekyll-theme-cayman
-title: Horizon Daily
-description: AI-curated daily digest of tech and research news
-baseurl: "/Horizon" # the subpath of your site, e.g. /blog
-url: "https://thysrael.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+title: 个人高信噪比日报
+description: AI 驱动的个人高信噪比每日简报（AI 工程 · 游戏与认知科学 · 自媒体选题 · TA/硬件）
+baseurl: "/my-horizon-daily" # the subpath of your site, e.g. /blog
+url: "https://ichigoooo.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 # Build settings
 markdown: kramdown
