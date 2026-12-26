@@ -6,7 +6,9 @@
     "base_url": "${HORIZON_AI_BASE_URL}",
     "temperature": 0.3,
     "max_tokens": 4096,
-    "languages": ["zh"],
+    "languages": [
+      "zh"
+    ],
     "throttle_sec": 0,
     "analysis_concurrency": 3,
     "enrichment_concurrency": 2
@@ -52,22 +54,30 @@
       "ai": {
         "name": "AI 与 Agent 工程",
         "limit": 2,
-        "categories": ["ai-agent-eng"]
+        "categories": [
+          "ai-agent-eng"
+        ]
       },
       "game": {
         "name": "游戏设计与认知科学",
         "limit": 2,
-        "categories": ["game-design-cogsci"]
+        "categories": [
+          "game-design-cogsci"
+        ]
       },
       "creator": {
         "name": "自媒体选题素材",
         "limit": 2,
-        "categories": ["creator-angles"]
+        "categories": [
+          "creator-angles"
+        ]
       },
       "ta_hw": {
         "name": "技术美术 / 视觉 / 硬件",
         "limit": 2,
-        "categories": ["ta-visual-hw"]
+        "categories": [
+          "ta-visual-hw"
+        ]
       }
     },
     "default_group": "other",
@@ -75,10 +85,12 @@
   },
   "email": {
     "enabled": false,
-    "smtp_server": "${SMTP_SERVER}",
+    "smtp_server": "smtp.qq.com",
     "smtp_port": 465,
     "imap_enabled": false,
-    "email_address": "${EMAIL_ADDRESS}",
+    "imap_server": "imap.qq.com",
+    "imap_port": 993,
+    "email_address": "placeholder@example.com",
     "password_env": "EMAIL_PASSWORD",
     "sender_name": "个人高信噪比日报",
     "subscribe_keyword": "SUBSCRIBE",
@@ -90,7 +102,11 @@
       "fetch_top_stories": 40,
       "min_score": 150,
       "category": "hn",
-      "profile": ["ai-agent-eng", "creator-angles", "ta-visual-hw"]
+      "profile": [
+        "ai-agent-eng",
+        "creator-angles",
+        "ta-visual-hw"
+      ]
     },
     "rss": [
       {
@@ -98,7 +114,10 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": ["ai-agent-eng", "creator-angles"]
+        "profile": [
+          "ai-agent-eng",
+          "creator-angles"
+        ]
       },
       {
         "name": "Lil'Log (Lilian Weng)",
@@ -113,7 +132,10 @@
         "url": "https://www.gamedeveloper.com/rss.xml",
         "enabled": true,
         "category": "gamedev",
-        "profile": ["game-design-cogsci", "creator-angles"],
+        "profile": [
+          "game-design-cogsci",
+          "creator-angles"
+        ],
         "content_extractor": "trafilatura"
       },
       {
@@ -136,7 +158,10 @@
         "url": "https://hackaday.com/feed",
         "enabled": true,
         "category": "hardware",
-        "profile": ["ta-visual-hw", "creator-angles"],
+        "profile": [
+          "ta-visual-hw",
+          "creator-angles"
+        ],
         "content_extractor": "trafilatura"
       }
     ],
@@ -152,7 +177,10 @@
           "fetch_limit": 20,
           "min_score": 80,
           "category": "ai-tools",
-          "profile": ["ai-agent-eng", "creator-angles"]
+          "profile": [
+            "ai-agent-eng",
+            "creator-angles"
+          ]
         },
         {
           "subreddit": "gamedev",
