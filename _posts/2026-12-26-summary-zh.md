@@ -6,59 +6,75 @@ lang: zh
 ---
 
 {% raw %}
-> 从 145 条内容中筛选出 3 条重要资讯。
+> 从 154 条内容中筛选出 4 条重要资讯。
 
 ---
 
-**游戏设计与认知科学**
-1. [《最终幻想 7 重制版》2017 年重组：设计从零开始，素材与剧情沿用](#item-game-design-cogsci-1) ⭐️ 7.0/10
+**AI 与 Agent 工程**
+1. [MCP Servers v2.10.0 发布：mcp-server-git 修复凭据泄漏，Python 需 3.11+](#item-ai-agent-eng-1) ⭐️ 7.5/10
+2. [团队开源 Rust 游戏引擎 OP Nova · 星启，主打 AI Native 工作流](#item-ai-agent-eng-2) ⭐️ 7.5/10
 
 **技术美术 / 视觉 / 硬件**
-1. [同一套 Three.js 水体着色器的九种风格化配方](#item-ta-visual-hw-1) ⭐️ 8.6/10
-2. [用 Blender 模拟生成无缝循环的像素火焰 VFX，并接入 Godot 跟随角色肢体](#item-ta-visual-hw-2) ⭐️ 8.5/10
+1. [用同一套水体着色器滑块做出 9 种风格化水面（附 three.js 源码）](#item-ta-visual-hw-1) ⭐️ 8.6/10
+2. [Blender 气态模拟转像素火焰 VFX：用于 Godot 2D 格斗游戏的管线](#item-ta-visual-hw-2) ⭐️ 8.5/10
 
 ---
 
-## 游戏设计与认知科学
+## AI 与 Agent 工程
 
-<a id="item-game-design-cogsci-1"></a>
-### [《最终幻想 7 重制版》2017 年重组：设计从零开始，素材与剧情沿用](https://twitter.com/omniacrystallis/status/tweet-2136595403915370789) ⭐️ 7.0/10
+<a id="item-ai-agent-eng-1"></a>
+### [MCP Servers v2.10.0 发布：mcp-server-git 修复凭据泄漏，Python 需 3.11+](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0) ⭐️ 7.5/10
 
-Square Enix 于 2017 年将《最终幻想 7 重制版》的开发收归内部（此前由北濑佳范、野村哲也、桥本真司与外部工作室 CyberConnect2 合作）。滨口直树在西班牙杂志 Kaibun 的访谈中回忆：时任社长松田洋祐因进度与质量难以保证而决定重组，并请他接手。他的原则是“能复用的都复用”，但团队与导演全换后目标也随之改变，因此明确不让旧作束缚新方向——已推进较深的图形素材与野岛一成已写好的故事大纲被保留，游戏设计则整体推倒重做，之后再回头请野岛调整剧情。滨口还表示，他希望《最终幻想》不被框定为“只有角色和剧情重要的 JRPG”，《重生》的开放世界就是这一野心的体现；他认为系列之所以是系列，正如北濑常说的那样：“最终幻想基本上就是导演可以自由创作的东西。”
+官方 MCP servers 仓库发布 v2.10.0，\`@modelcontextprotocol/server-everything\` 2.5.1、\`server-filesystem\` 2.6.0 以及 \`mcp-server-fetch\`、\`mcp-server-git\`、\`mcp-server-time\` 的 2026.12.25 版本均已发布。核心是一处安全修复：\`mcp-server-git\` 通过其他工具或 prompt 透传 Git 原始错误信息时，会把远程 URL（username/query/fragment 中的 token）一并回给模型，现已对所有错误信息统一脱敏（GHSA-wmqp-mjqx-wrvr）。代价是 URL 带 query 或 fragment 时，其后的报错内容也会被一并屏蔽，部分错误丢失原因。
 
-twitter · Omnia Crystallis · 12月25日 22:50
+github · cliffhall · 12月25日 23:44
 
-**「可复用规则」** 项目重组时的取舍规则：把“资产”和“设计”分开处理——已经投入的图形素材与已成型的故事大纲可以继承，但系统与玩法设计应当允许从零重建，因为团队与目标一变，旧设计会变成约束而非底子；重建后再反向让剧本作者回调以对齐。另一个可迁移点是系列身份的界定方式：用“容纳多大差异”而非固定范式来定义，能把开放世界、MMO、HD-2D 等形态都纳入同一品牌下。
+**「可操作建议」** 若使用 \`mcp-server-git\`，请升级到 2026.12.25（受影响至 2026.12.18）；注意该版本及 \`mcp-server-time\` 要求 Python ≥3.11，Python 3.10 上 pip 会继续安装旧版（即仍带漏洞），需升级 Python 或改用 \`uvx\` 让其自行拉取合适解释器。filesystem 2.6.0 值得同步升级：整文件文本读取上限 4 MiB、\`move\_file\` 拒绝源为 symlink、\`edit\_file\` 空 oldText 报错、以及修复混用 tab/空格时的缩进倍增问题。
 
-**标签**: `#game-development`, `#final-fantasy-vii-remake`, `#square-enix`, `#design-philosophy`, `#project-restructuring`, `#retrospective`, `#interview`
+**「其他改动」** 另有 \`server-everything\` 将 2025 版 HTTP 会话绑定到初始化的 principal，git 工具修了 \`git\_checkout\` 把名字当路径、\`git\_reset\` 结束进行中的 merge/cherry-pick/revert、\`git\_create\_branch\` 校验分支名等行为问题；依赖侧将 MCP TypeScript SDK 升至 2.6.0、TypeScript 升至 7、MCP Python SDK 升至 2.4.1，并覆盖 hono 至 ^4.13.26（GHSA-fchq-xxfc-3c5m）。
+
+**标签**: `#MCP`, `#安全修复`, `#开源发布`, `#MCP Servers`, `#Python`, `#Node.js`, `#Git 工具`
+
+---
+
+<a id="item-ai-agent-eng-2"></a>
+### [团队开源 Rust 游戏引擎 OP Nova · 星启，主打 AI Native 工作流](https://twitter.com/FiniYang/status/tweet-2136751049180598738) ⭐️ 7.5/10
+
+团队开源了 Rust 编写的 AI Native 游戏引擎 OP Nova · 星启，与 OP Studio 共用自研 Jian UI 框架，基于 MIT 许可。团队自测在同一 M2 Pro、1080p、Metal 环境中运行三轮，仅测 3D 绘制与读回：Nova 平均 180.6 FPS、CPU 占用 26.3%，Godot 4.7.2 平均 136 FPS、CPU 占用 39.3%，帧率高 32.8%。支持 2D/3D 单人回合制，并演示用一份回合制工程在一台 Mac 上导出 Windows、macOS、Linux、Android、iOS、Web 和微信小程序 7 个平台。
+
+twitter · Fini.Yang · 12月26日 09:08
+
+**「实用建议」** 值得关注的是编辑器与 AI 共用同一工程的工作流设计：人用 OP Studio 编辑，Codex 通过 CLI 和 MCP 操作同一份工程并调用引擎跑测试，作者举例 Codex 将大招伤害从 48 逐档试到 0 并给出 18 回合通关打法，可用于借鉴「让 Agent 自跑验证而非人肉当测试员」的工程组织方式。性能数据是团队单场景自测、缺乏第三方复现，若将其纳入选型需先自行验证。
+
+**标签**: `#开源`, `#游戏引擎`, `#Rust`, `#MCP`, `#AI Agent 工作流`, `#性能基准`, `#MIT 许可`, `#Codex`
 
 ---
 
 ## 技术美术 / 视觉 / 硬件
 
 <a id="item-ta-visual-hw-1"></a>
-### [同一套 Three.js 水体着色器的九种风格化配方](https://twitter.com/wobsobby/status/tweet-2136602682790215971) ⭐️ 8.6/10
+### [用同一套水体着色器滑块做出 9 种风格化水面（附 three.js 源码）](https://twitter.com/wobsobby/status/tweet-2136602682790215971) ⭐️ 8.6/10
 
-这篇技术美术线程拆解了如何仅靠同一套 Three.js 水体着色器的滑杆，调出九种风格化外观，包括卡通、浮世绘、像素、生物发光、合成波、熔岩、冰和沼泽等。作者给出每个参数的含义与推高/压低方向（如透射、吸收、反射、法线、焦散、表面焦散、等高线、自发光、像素尺寸），并给出从真实水体出发、先改颜色再套用的风格配方，同时提供可交互演示和源码。
+作者 demo 全部风格化水面都来自同一套 three.js 水面着色器，只是滑块参数不同。他延续第一期对写实水面的讲解，逐一说明每个参数控制什么、往哪调以增强或减弱效果，然后把“写实向”参数调低、再调高新参数（比如 surface caustics、contour lines、emission、pixel size）来塑造风格，并给出卡通、浮世绘、像素、生物荧光、合成波、熔岩、冰、沼泽等配方式参数组合。
 
 twitter · david · 12月25日 23:19
 
-**「实践要点」** 最值得借鉴的是把着色器参数整理成可指挥 AI 代理的词汇表，以及“先压低真实感参数，再推高一个风格化参数”的通用调法，能显著减少为每种风格单独写材质的工作量。注意这些配方是起点，仍需按目标调整颜色；若效果不对，作者建议先尝试调低某个参数，而不是继续叠加新效果。
+**「工程实践价值」** 这套“效果到参数名”的映射表可以直接用来向 AI 编程助手描述需求，比如让它降低 reflection/surface normals 并提高 surface caustics 来做卡通水面；demo 还提供更多可拖动的参数，并且源码与演示都可运行，便于复现和改动。作者提醒：如果水面效果不对，先调低某个参数，不要急着新增效果。
 
-**标签**: `#shader`, `#water shader`, `#stylized rendering`, `#three.js`, `#technical art`, `#gamedev`, `#material design`, `#tutorial`
+**标签**: `#shader`, `#water shader`, `#stylized rendering`, `#three.js`, `#gamedev`, `#tutorial`, `#real-time rendering`
 
 ---
 
 <a id="item-ta-visual-hw-2"></a>
-### [用 Blender 模拟生成无缝循环的像素火焰 VFX，并接入 Godot 跟随角色肢体](https://twitter.com/EntAbstract/status/tweet-2136683470520770666) ⭐️ 8.5/10
+### [Blender 气态模拟转像素火焰 VFX：用于 Godot 2D 格斗游戏的管线](https://twitter.com/EntAbstract/status/tweet-2136683470520770666) ⭐️ 8.5/10
 
-独立开发者在 Blender 中用七个团块状球体围成环形，借助气体模拟生成火拳，并设置两层湍流场弯曲火焰、撕裂火舌；随后烘焙、裁掉开头，再把剩余部分混剪成 24 帧无缝循环动画。每帧缩小到像素尺寸并只保留热度通道，再用 10 色色带和抖动量化，同一套帧还能直接换色生成 EX 角色的蓝色火焰；片中说明它已接入 Godot，让火焰在 435 帧动画里分别跟随角色的拳脚，并把光照落到地面、墙面和对手身上。
+独立开发者分享了为 2D 格斗游戏角色 Neireo 制作火焰特效的完整流程：在 Blender 中用 7 个球体排成环并驱动气体模拟，用两组湍流场塑造火焰并撕裂焰尖，烘焙后去掉起始段并混合成 24 帧无缝循环，再缩小到像素分辨率并只保留热度通道。最后用 10 色色板和抖动将其输出为像素风火焰，并让 EX 角色的蓝色火焰直接复用同一套帧序列；在 Godot 中把火焰绑定到拳脚上，覆盖全部 435 张精灵，同时让火光投射到地面、墙面和对手身上。
 
 twitter · AbstractEnt · 12月26日 04:40
 
-**「复用要点」** 这套“用 3D 模拟生成 2D 像素序列帧”的管线可复用性高：用气体模拟加湍流场提供有机的运动，用无缝循环裁切解决循环问题，再用色带和抖动替代手绘，复用同一套帧还能几乎零成本地派生换色变体，很适合格斗或动作游戏的招式特效。需要注意，原帖只是短文，没有给出模拟参数、帧率或 Godot 侧的着色器、光照实现细节，因此实际制作时，无法直接套用参数；同时“435 帧逐一挂接肢体”的工作量也依赖自动化或动画事件来完成。
+**「复用要点」** 值得借鉴的思路是：先用真实流体模拟生成动态效果，再降采样并只保留热度通道，然后配合固定色板和抖动做风格化。这样一套循环帧即可换色，生成多个变体（例如从普通火到蓝火），不必重跑模拟。代价在于，需要手动裁切并混合首尾切片，以保证 24 帧循环无缝衔接；同时要逐帧挂载到 435 张精灵上，并处理动画攻击判定与多光源叠加，使逐帧对齐和光照一致性成为主要工作量。
 
-**标签**: `#Blender`, `#Godot`, `#VFX`, `#Pixel Art`, `#Fire`, `#GameDev`, `#DevLog`, `#2D Fighter`, `#Stylized Rendering`
+**标签**: `#VFX`, `#Blender`, `#Godot`, `#像素艺术`, `#游戏开发日志`, `#风格化渲染`, `#粒子/流体模拟`, `#2D格斗游戏`
 
 ---
 {% endraw %}
