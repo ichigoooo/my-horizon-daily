@@ -1,0 +1,30 @@
+{
+  "id": "creator-angles",
+  "name": "Creator Angles",
+  "display_names": {
+    "zh": "自媒体选题素材"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 12000,
+    "enrichment_max_chars": 20000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "content_hook",
+        "type": "section",
+        "tools": []
+      }
+    ]
+  }
+}

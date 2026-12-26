@@ -1,0 +1,30 @@
+{
+  "id": "game-design-cogsci",
+  "name": "Game Design & Cognitive Science",
+  "display_names": {
+    "zh": "游戏设计与认知科学"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 16000,
+    "enrichment_max_chars": 24000,
+    "sampling": "head-middle-tail"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "design_takeaway",
+        "type": "section",
+        "tools": []
+      }
+    ]
+  }
+}
